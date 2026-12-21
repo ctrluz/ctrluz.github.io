@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mulheres que Sustentam a Rede — Acervo Digital de Memória Oral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F5EFE6;
+      --bg-card: #FBF8F3;
+      --bg-brown: #421602;
+      --bg-brown-deep: #2B0E01;
+      --ink: #2A1205;
+      --ink-muted: #684B3C;
+      --accent: #7D3614;
+      --border: #DECFC0;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: radial-gradient(#2A1205 0.7px, transparent 0.7px);
+      background-size: 16px 16px;
+      z-index: 999;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(245, 239, 230, 0.95);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--bg-brown);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+
+    .back-link:hover { color: var(--accent); }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    nav a:hover { color: var(--bg-brown); }
+
+    .btn-print {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 7px 12px;
+      border: 1px solid var(--bg-brown);
+      background: transparent;
+      color: var(--bg-brown);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-print:hover { background: var(--bg-brown); color: var(--bg-paper); }
+
+    .archive-hero {
+      background: var(--bg-brown);
+      color: var(--bg-paper);
+      padding: 72px 0 64px;
+      border-bottom: 4px solid var(--bg-brown-deep);
+    }
+
+    .archive-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #DFC8AC;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .archive-hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .archive-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 5.5vw, 4.3rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      color: var(--bg-paper);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .archive-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+      font-style: italic;
+      color: #EBDDCB;
+      margin-bottom: 22px;
+    }
+
+    .archive-intro {
+      font-size: 0.98rem;
+      color: #EFE5D8;
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      margin-bottom: 14px;
+    }
+
+    .tech-sheet {
+      background: rgba(43, 14, 1, 0.55);
+      border: 1px solid rgba(245, 239, 230, 0.25);
+      padding: 24px;
+    }
+
+    .tech-sheet-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #DFC8AC;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(245, 239, 230, 0.2);
+      display: block;
+    }
+
+    .tech-row {
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(245, 239, 230, 0.18);
+      font-size: 0.87rem;
+      color: var(--bg-paper);
+    }
+
+    .tech-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .tech-row span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #DFC8AC;
+      margin-bottom: 2px;
+    }
+
+    section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--bg-brown);
+      margin-bottom: 28px;
+    }
+
+    .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+    .box { background: var(--bg-card); border: 1px solid var(--border); padding: 28px; }
+
+    .box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--bg-brown);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .box p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+
+    .box p:last-child { margin-bottom: 0; }
+
+    .ethics-note {
+      background: var(--bg-paper);
+      border-left: 3px solid var(--bg-brown);
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 0.89rem;
+      color: var(--ink);
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+
+    .ethics-note strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+      text-align: left;
+    }
+
+    .axis-block { margin-bottom: 16px; }
+    .axis-block:last-child { margin-bottom: 0; }
+
+    .axis-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .question-list { list-style: none; }
+
+    .question-list li {
+      font-size: 0.91rem;
+      color: var(--ink);
+      padding: 5px 0 5px 18px;
+      position: relative;
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+
+    .question-list li::before {
+      content: "·";
+      position: absolute;
+      left: 4px;
+      font-weight: bold;
+      color: var(--bg-brown);
+    }
+
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .catalog-header h2 { margin-bottom: 0; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--bg-brown);
+      color: var(--bg-paper);
+      border-color: var(--bg-brown);
+    }
+
+    .records-list { display: flex; flex-direction: column; gap: 28px; }
+
+    .record-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 0.85fr 1.35fr;
+    }
+
+    .record-card.hidden { display: none; }
+
+    .record-meta {
+      background: var(--bg-paper);
+      border-right: 1px solid var(--border);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .record-code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background: var(--bg-brown);
+      color: var(--bg-paper);
+      padding: 4px 10px;
+      align-self: flex-start;
+      letter-spacing: 0.08em;
+    }
+
+    .record-meta h3 {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      line-height: 1.15;
+      color: var(--bg-brown);
+    }
+
+    .meta-item {
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.87rem;
+      color: var(--ink);
+    }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .record-narrative {
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .narrative-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .quote-panel {
+      background: var(--bg-brown);
+      color: var(--bg-paper);
+      padding: 22px 24px;
+      margin-bottom: 12px;
+    }
+
+    .quote-panel:last-of-type { margin-bottom: 14px; }
+
+    .quote-topic {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #DFC8AC;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .quote-panel blockquote {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      line-height: 1.4;
+      color: var(--bg-paper);
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+
+    .quote-panel cite {
+      display: block;
+      font-family: var(--font-serif);
+      font-style: normal;
+      font-size: 0.92rem;
+      color: #DFD1BE;
+      text-align: right;
+      margin-top: 10px;
+    }
+
+    .record-summary {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-paper);
+      color: var(--ink);
+    }
+
+    .themes-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+
+    .theme-chip {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 8px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--bg-brown);
+    }
+
+    .closing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 32px;
+    }
+
+    .closing-card p {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+
+    .closing-card p:last-child { margin-bottom: 0; }
+
+    footer {
+      background: var(--bg-brown);
+      color: var(--bg-paper);
+      padding: 32px 0;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    footer a { color: #DFC8AC; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .archive-hero-grid,
+      .method-grid,
+      .record-card {
+        grid-template-columns: 1fr;
+      }
+      .record-meta { border-right: none; border-bottom: 1px solid var(--border); }
+      .record-narrative { padding: 24px; }
+    }
+
+    @media print {
+      body::before, header, .filters, .btn-print { display: none !important; }
+      body { background: #fff; }
+      .archive-hero { background: #F5EFE6; color: #2A1205; border-bottom: 2px solid #2A1205; }
+      .archive-hero h1, .archive-subtitle, .archive-intro, .archive-kicker, .tech-row, .tech-row span, .tech-sheet-title { color: #2A1205; }
+      .tech-sheet { background: #fff; border-color: #2A1205; }
+      .record-card, .box, .closing-card { break-inside: avoid; }
+      .quote-panel { background: #F5EFE6; color: #2A1205; border: 1px solid #2A1205; }
+      .quote-topic, .quote-panel blockquote, .quote-panel cite { color: #2A1205; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="back-link">← VOLTAR AO PORTFÓLIO DE ITA LUZ</a>
+      <nav>
+        <a href="#metodologia">Metodologia &amp; Ética</a>
+        <a href="#fichas">Fichas Catalográficas</a>
+        <a href="#sintese">Temáticas &amp; Síntese</a>
+        <button class="btn-print" onclick="window.print()">Salvar PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="archive-hero">
+      <div class="container">
+        <span class="archive-kicker">Acervo Digital de Memória Oral · Casa das Mulheres Negras da Bahia</span>
+
+        <div class="archive-hero-grid">
+          <div>
+            <h1>Mulheres que Sustentam a Rede.</h1>
+            <p class="archive-subtitle">Narrativas da Rede de Mulheres Negras da Bahia</p>
+            <p class="archive-intro">
+              Este acervo reúne depoimentos e narrativas pessoais construídos no âmbito da Casa da Rede das Mulheres Negras, voltando-se especialmente às mulheres que sustentam e organizam o espaço e impulsionam outras mulheres em uma engrenagem política de sobrevivência, cuidado mútuo e transformação social.
+            </p>
+            <p class="archive-intro">
+              Ao longo de seus onze anos de existência, a Rede de Mulheres Negras da Bahia tem se constituído como espaço de resistência, acolhimento e luta por dignidade e qualidade de vida em Salvador e nos territórios da Bahia. O registro e a preservação dessas trajetórias fortalecem a memória institucional e política do movimento de mulheres negras.
+            </p>
+          </div>
+
+          <aside class="tech-sheet">
+            <span class="tech-sheet-title">Ficha Técnica do Acervo</span>
+            <div class="tech-row">
+              <span>Instituição Parceira</span>
+              Rede de Mulheres Negras da Bahia · Casa das Mulheres Negras da Bahia (Salvador/BA)
+            </div>
+            <div class="tech-row">
+              <span>Pesquisa, Entrevistas &amp; Curadoria</span>
+              Ita Luz (Ciências Sociais · UNEB)
+            </div>
+            <div class="tech-row">
+              <span>Supervisão Institucional</span>
+              Suely Souza Santos
+            </div>
+            <div class="tech-row">
+              <span>Duração da Pesquisa</span>
+              15 de outubro a 10 de dezembro de 2025 · 90 horas
+            </div>
+            <div class="tech-row">
+              <span>Composição do Acervo</span>
+              05 Fichas Catalográficas (3 presenciais · 1 áudio assíncrono · 1 escrita)
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="metodologia">
+      <div class="container">
+        <span class="section-index">01 // Percurso Teórico-Metodológico</span>
+        <h2>Metodologia, Roteiro &amp; Cuidado Ético</h2>
+
+        <div class="method-grid">
+          <article class="box">
+            <h3>Caráter do Projeto &amp; Protocolo de Dados</h3>
+            <p>
+              Desenvolvido com caráter qualitativo, formativo e interventivo, o trabalho articulou teoria e prática por meio da metodologia da <strong>história oral</strong>, da <strong>escuta sensível</strong>, da observação cotidiana e da sistematização de dados qualitativos.
+            </p>
+            <p>
+              As entrevistas combinaram encontros presenciais na Casa da Rede com coletas assíncronas via WhatsApp (áudio e texto), respeitando o tempo, os deslocamentos e a dinâmica narrativa própria de cada entrevistada.
+            </p>
+
+            <div class="ethics-note">
+              <strong>Preservação e Ética no Tratamento dos Depoimentos</strong>
+              As gravações foram realizadas em aparelhos celulares com compartilhamento restrito entre entrevistadora e entrevistada. Para transcrição via Blip (Viratexto) no WhatsApp, foi bloqueada expressamente a utilização dos conteúdos para treinamento ou melhoria de produtos da plataforma. Os documentos finais foram organizados individualmente e armazenados em ambiente digital seguro.
+            </div>
+          </article>
+
+          <article class="box">
+            <h3>Roteiro Semiestruturado (3 Eixos)</h3>
+
+            <div class="axis-block">
+              <span class="axis-title">Eixo 1 · Trajetória e motivação</span>
+              <ul class="question-list">
+                <li>O que te motivou a integrar e, posteriormente, coordenar essa rede de mulheres negras?</li>
+                <li>Como foi seu primeiro contato com a rede e o que te fez permanecer?</li>
+                <li>Houve algum acontecimento marcante que impulsionou sua entrada nessa construção coletiva?</li>
+              </ul>
+            </div>
+
+            <div class="axis-block">
+              <span class="axis-title">Eixo 2 · Desafios da caminhada</span>
+              <ul class="question-list">
+                <li>Quais desafios, tanto externos quanto internos, a rede enfrenta em seu processo de organização e atuação?</li>
+              </ul>
+            </div>
+
+            <div class="axis-block">
+              <span class="axis-title">Eixo 3 · Encerramento reflexivo</span>
+              <ul class="question-list">
+                <li>Enquanto cuida da rede, qual a sua prática de autocuidado?</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fichas">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <span class="section-index">02 // Catálogo de Entrevistas</span>
+            <h2>Fichas Catalográficas &amp; Narrativas</h2>
+          </div>
+
+          <div class="filters" role="group" aria-label="Filtrar fichas por modalidade">
+            <button class="filter-btn active" data-filter="all">Todas (05)</button>
+            <button class="filter-btn" data-filter="presencial">Presenciais (03)</button>
+            <button class="filter-btn" data-filter="audio">Assíncrona / Áudio (01)</button>
+            <button class="filter-btn" data-filter="escrita">Escrita (01)</button>
+          </div>
+        </div>
+
+        <div class="records-list">
+
+          <!-- FICHA 01: SUELY SANTOS -->
+          <article class="record-card" data-modality="presencial">
+            <aside class="record-meta">
+              <span class="record-code">FICHA RMNB-01</span>
+              <h3>Suely Souza Santos</h3>
+              <div class="meta-item">
+                <span class="meta-label">Atuação &amp; Vínculo</span>
+                Fundadora da Rede de Mulheres Negras da Bahia · Supervisora institucional da pesquisa
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Modalidade de Coleta</span>
+                Entrevista presencial · Casa da Rede das Mulheres Negras (Salvador/BA)
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Período da Pesquisa</span>
+                Outubro a dezembro de 2025 (90h)
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Suporte &amp; Registro</span>
+                Áudio digital · Transcrição revisada e ficha catalográfica
+              </div>
+            </aside>
+
+            <div class="record-narrative">
+              <div>
+                <span class="narrative-label">Narrativa &amp; Fragmentos Curados</span>
+                <div class="quote-panel">
+                  <span class="quote-topic">Escuta &amp; Sociabilidade</span>
+                  <blockquote>“A gente está em uma sociedade que é de disputa, não é de escuta.”</blockquote>
+                  <cite>— Suely Santos</cite>
+                </div>
+                <div class="quote-panel">
+                  <span class="quote-topic">Afeto &amp; Emancipação</span>
+                  <blockquote>“Embora sejamos mulheres emancipadas, donas dos nossos narizes, do nosso corpo, da nossa cabeça; a gente quer amor e afeto.”</blockquote>
+                  <cite>— Suely Santos</cite>
+                </div>
+                <div class="quote-panel">
+                  <span class="quote-topic">Autocuidado &amp; Vínculos</span>
+                  <blockquote>“O lugar do afeto ninguém tira.”</blockquote>
+                  <cite>— Suely Santos</cite>
+                </div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">Memória Institucional</span>
+                <span class="pill">Fundação da Rede</span>
+                <span class="pill">Escuta e Afeto</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 02: LINDINALVA SILVA -->
+          <article class="record-card" data-modality="presencial">
+            <aside class="record-meta">
+              <span class="record-code">FICHA RMNB-02</span>
+              <h3>Lindinalva Silva</h3>
+              <div class="meta-item">
+                <span class="meta-label">Atuação &amp; Vínculo</span>
+                Diretora do Afoxé Filhos do Congo · Coordenação da Rede de Mulheres Negras da Bahia
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Modalidade de Coleta</span>
+                Entrevista presencial · Casa da Rede das Mulheres Negras (Salvador/BA)
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Período da Pesquisa</span>
+                Outubro a dezembro de 2025 (90h)
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Suporte &amp; Registro</span>
+                Áudio digital · Transcrição revisada e ficha catalográfica
+              </div>
+            </aside>
+
+            <div class="record-narrative">
+              <div>
+                <span class="narrative-label">Narrativa &amp; Fragmentos Curados</span>
+                <div class="quote-panel">
+                  <span class="quote-topic">Cuidado Mútuo &amp; Desafios</span>
+                  <blockquote>“A gente se preocupa muito com a outra. Preocupada cuidando das nossas e a gente esquece da gente.”</blockquote>
+                  <cite>— Lindinalva Silva</cite>
+                </div>
+                <div class="quote-panel">
+                  <span class="quote-topic">Autocuidado &amp; Limites</span>
+                  <blockquote>“Procurando me olhar, me cuidar. Estou dizendo o “não” que não dizia.”</blockquote>
+                  <cite>— Lindinalva Silva</cite>
+                </div>
+                <p class="record-summary">
+                  A narrativa de Lindinalva ilumina uma tensão central vivida pelas lideranças negras: o equilíbrio necessário entre o compromisso coletivo com a comunidade e a preservação de si por meio do estabelecimento de limites e do autocuidado.
+                </p>
+              </div>
+              <div class="pill-row">
+                <span class="pill">Afoxé Filhos do Congo</span>
+                <span class="pill">Cuidado Coletivo</span>
+                <span class="pill">Autocuidado</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 03: CRISTIANE KOXERÊ -->
+          <article class="record-card" data-modality="presencial">
+            <aside class="record-meta">
+              <span class="record-code">FICHA RMNB-03</span>
+              <h3>Cristiane Koxerê</h3>
+              <div class="meta-item">
+                <span class="meta-label">Atuação &amp; Vínculo</span>
+                Coordenadora da Associação Mulheres do Koxerê · Coordenação da Rede de Mulheres Negras da Bahia
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Modalidade de Coleta</span>
+                Entrevista presencial · Casa da Rede das Mulheres Negras (Salvador/BA)
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Período da Pesquisa</span>
+                Outubro a dezembro de 2025 (90h)
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Suporte &amp; Registro</span>
+                Áudio digital · Transcrição revisada e ficha catalográfica
+              </div>
+            </aside>
+
+            <div class="record-narrative">
+              <div>
+                <span class="narrative-label">Narrativa &amp; Fragmentos Curados</span>
+                <div class="quote-panel">
+                  <span class="quote-topic">Trajetória &amp; Ancestralidade</span>
+                  <blockquote>“De cada mulher negra, os passos vem de longe, porque cada uma tem a sua história.”</blockquote>
+                  <cite>— Cristiane Koxerê</cite>
+                </div>
+                <div class="quote-panel">
+                  <span class="quote-topic">Trabalho, Escolaridade &amp; Desigualdades</span>
+                  <blockquote>“No início foi perceber a vulnerabilidade de mulheres negras e periféricas excluídas pelo mercado de trabalho. (...) Elas eram excluídas porque não tinham escolaridade.”</blockquote>
+                  <cite>— Cristiane Koxerê</cite>
+                </div>
+                <div class="quote-panel">
+                  <span class="quote-topic">Formação Política &amp; Acolhimento</span>
+                  <blockquote>“As mulheres negras acabam fazendo a terapia através dessas rodas de conversa [...] das formações políticas.”</blockquote>
+                  <cite>— Cristiane Koxerê</cite>
+                </div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">Associação Mulheres do Koxerê</span>
+                <span class="pill">Trabalho e Escolaridade</span>
+                <span class="pill">Rodas de Conversa</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 04: ANA CELSA -->
+          <article class="record-card" data-modality="audio">
+            <aside class="record-meta">
+              <span class="record-code">FICHA RMNB-04</span>
+              <h3>Ana Celsa</h3>
+              <div class="meta-item">
+                <span class="meta-label">Atuação &amp; Vínculo</span>
+                Coordenadora do Baixo Sul da Bahia · Coordenação da Rede de Mulheres Negras da Bahia
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Modalidade de Coleta</span>
+                Entrevista assíncrona · Áudio via WhatsApp
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Período da Pesquisa</span>
+                Outubro a dezembro de 2025 (90h)
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Suporte &amp; Registro</span>
+                Áudio digital transcrito e revisado · Ficha catalográfica
+              </div>
+            </aside>
+
+            <div class="record-narrative">
+              <div>
+                <span class="narrative-label">Narrativa &amp; Fragmentos Curados</span>
+                <div class="quote-panel">
+                  <span class="quote-topic">Memória &amp; Ancestralidade</span>
+                  <blockquote>“Estou participando até hoje e levando outras mulheres também para participar e trazer a real história do povo do Brasil. Do nosso povo, dos nossos ancestrais, dos nossos parentes.”</blockquote>
+                  <cite>— Ana Celsa</cite>
+                </div>
+                <div class="quote-panel">
+                  <span class="quote-topic">Territorialidade &amp; Recursos</span>
+                  <blockquote>“Um desafio é a rede não poder estar mais presente nos interiores e a gente não poder estar na sede, na capital, por conta de recurso.”</blockquote>
+                  <cite>— Ana Celsa</cite>
+                </div>
+                <div class="quote-panel">
+                  <span class="quote-topic">Articulação Coletiva</span>
+                  <blockquote>“A gente se sente fortalecida em ser apoiada pela articulação de mulheres negras, a gente sente que não está só.”</blockquote>
+                  <cite>— Ana Celsa</cite>
+                </div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">Baixo Sul da Bahia</span>
+                <span class="pill">Interior e Capital</span>
+                <span class="pill">Articulação em Rede</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 05: JOANA LEÔNCIO -->
+          <article class="record-card" data-modality="escrita">
+            <aside class="record-meta">
+              <span class="record-code">FICHA RMNB-05</span>
+              <h3>Joana Leôncio</h3>
+              <div class="meta-item">
+                <span class="meta-label">Atuação &amp; Vínculo</span>
+                Coordenadora do Grupo de Pesquisa CANDACES · Coordenação da Rede de Mulheres Negras da Bahia
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Modalidade de Coleta</span>
+                Entrevista escrita · Respostas estruturadas a partir do roteiro
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Período da Pesquisa</span>
+                Outubro a dezembro de 2025 (90h)
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Suporte &amp; Registro</span>
+                Documento textual padronizado · Ficha catalográfica
+              </div>
+            </aside>
+
+            <div class="record-narrative">
+              <div>
+                <span class="narrative-label">Narrativa &amp; Fragmentos Curados</span>
+                <div class="quote-panel">
+                  <span class="quote-topic">Sentidos do Ativismo</span>
+                  <blockquote>“O ativismo é um lugar onde a gente sente que faz a diferença.”</blockquote>
+                  <cite>— Joana Leôncio</cite>
+                </div>
+                <div class="quote-panel">
+                  <span class="quote-topic">Autocuidado &amp; Cotidiano</span>
+                  <blockquote>“Tento me alimentar bem mas a vida moderna às vezes é difícil de conseguir o equilíbrio entre autocuidado e filosofia do Bem Viver.”</blockquote>
+                  <cite>— Joana Leôncio</cite>
+                </div>
+                <div class="quote-panel">
+                  <span class="quote-topic">Natureza, Ambiente &amp; Futuro</span>
+                  <blockquote>“O cuidado tem tudo a ver com isso; porque na medida que a gente tem cuidado com a natureza com o ambiente, a gente automaticamente está cuidando da pessoa humana e do nosso futuro.”</blockquote>
+                  <cite>— Joana Leôncio</cite>
+                </div>
+                <div class="quote-panel">
+                  <span class="quote-topic">Filosofia do Bem Viver</span>
+                  <blockquote>“Bem Viver tem a ver com uma visão de futuro que não é materialista, que é comunitária.”</blockquote>
+                  <cite>— Joana Leôncio</cite>
+                </div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">Grupo de Pesquisa CANDACES</span>
+                <span class="pill">Bem Viver</span>
+                <span class="pill">Cuidado Socioambiental</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="sintese">
+      <div class="container">
+        <span class="section-index">03 // Análise Temática &amp; Síntese</span>
+        <h2>Eixos Temáticos &amp; Considerações Curatoriais</h2>
+
+        <div class="themes-wrap">
+          <span class="theme-chip">Emprego, escolaridade e renda</span>
+          <span class="theme-chip">Vulnerabilidade social</span>
+          <span class="theme-chip">Violência</span>
+          <span class="theme-chip">Infância</span>
+          <span class="theme-chip">Formação política &amp; rodas de conversa</span>
+          <span class="theme-chip">Acesso às políticas públicas</span>
+          <span class="theme-chip">Afeto, autocuidado e cuidado mútuo</span>
+          <span class="theme-chip">Territorialidade (Salvador e interiores)</span>
+          <span class="theme-chip">Natureza &amp; Bem Viver</span>
+        </div>
+
+        <article class="closing-card">
+          <p>
+            A reunião dessas cinco trajetórias evidencia o acúmulo político, organizativo e afetivo de mulheres que, além de integrarem a coordenação da Rede de Mulheres Negras da Bahia, atuam em frentes culturais, comunitárias, territoriais e acadêmicas.
+          </p>
+          <p>
+            A observação cotidiana e os relatos registrados revelam uma dinâmica marcada pelo cuidado mútuo, pela escuta coletiva, pela articulação entre capital e interiores e pela valorização das experiências individuais como base para a ação conjunta — reafirmando a centralidade do movimento de mulheres negras de Salvador e da Bahia na construção de práticas sociais transformadoras.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Acervo Digital de Memória Oral · Mulheres que Sustentam a Rede · Curadoria: <a href="index.html">Ita Luz</a> · Salvador, Bahia
+    </div>
+  </footer>
+
+  <script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const records = document.querySelectorAll('.record-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        records.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-modality') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
