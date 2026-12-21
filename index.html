@@ -478,6 +478,33 @@
       display: block;
     }
 
+    .acervo-cta {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-acervo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 12px 20px;
+      background: var(--bg-brown);
+      color: var(--bg-paper);
+      text-decoration: none;
+      border: 1px solid var(--bg-brown-deep);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-acervo:hover {
+      background: var(--bg-brown-deep);
+      transform: translateY(-1px);
+    }
+
     /* Painel alinhado na largura do container com o fundo (fundo.jpg) recortado nas laterais */
     .registros-panel {
       background-color: var(--bg-brown-deep);
@@ -661,11 +688,12 @@
       }
       .dossier-card { padding: 24px; }
       .registros-panel { padding: 20px; }
+      .acervo-cta { justify-content: flex-start; }
       nav { gap: 14px; }
     }
 
     @media print {
-      body::before, header, .filters, .btn-print { display: none !important; }
+      body::before, header, .filters, .btn-print, .acervo-cta { display: none !important; }
       body { background: #fff; }
       .registros-panel { background-image: none !important; background-color: #fff; border: none; padding: 0; }
       section { padding: 28px 0; break-inside: avoid; }
@@ -948,6 +976,9 @@
                   <blockquote>“O cuidado tem tudo a ver com isso; porque na medida que a gente tem cuidado com a natureza com o ambiente, a gente automaticamente está cuidando da pessoa humana e do nosso futuro.”</blockquote>
                   <cite>— Joana Leôncio</cite>
                 </div>
+              </div>
+              <div class="acervo-cta">
+                <a href="acervo.html" class="btn-acervo">Explorar Acervo Virtual Completo (05 Fichas) ↗</a>
               </div>
             </div>
           </article>
