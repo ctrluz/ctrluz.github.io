@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapeamento de Lideranças-Educadoras Negras — Pesquisa PROAF/UNEB | Ita Luz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F5EFE6;
+      --bg-card: #FBF8F3;
+      --bg-brown: #421602;
+      --bg-brown-deep: #2B0E01;
+      --ink: #2A1205;
+      --ink-muted: #684B3C;
+      --accent: #7D3614;
+      --border: #DECFC0;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: radial-gradient(#2A1205 0.7px, transparent 0.7px);
+      background-size: 16px 16px;
+      z-index: 999;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(245, 239, 230, 0.95);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--bg-brown);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+
+    .back-link:hover { color: var(--accent); }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    nav a:hover { color: var(--bg-brown); }
+
+    .btn-print {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 7px 12px;
+      border: 1px solid var(--bg-brown);
+      background: transparent;
+      color: var(--bg-brown);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-print:hover { background: var(--bg-brown); color: var(--bg-paper); }
+
+    /* Capa da Pesquisa */
+    .paper-hero {
+      background: var(--bg-brown);
+      color: var(--bg-paper);
+      padding: 68px 0 56px;
+      border-bottom: 4px solid var(--bg-brown-deep);
+    }
+
+    .paper-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #DFC8AC;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .paper-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: 40px;
+      align-items: stretch;
+    }
+
+    .paper-title-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .paper-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--bg-paper);
+      margin-bottom: 18px;
+    }
+
+    .keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .kw {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 4px 10px;
+      border: 1px solid rgba(245, 239, 230, 0.35);
+      color: #EFE5D8;
+    }
+
+    .tech-sheet {
+      background: rgba(43, 14, 1, 0.55);
+      border: 1px solid rgba(245, 239, 230, 0.25);
+      padding: 24px;
+      height: 100%;
+    }
+
+    .tech-sheet-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #DFC8AC;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(245, 239, 230, 0.2);
+      display: block;
+    }
+
+    .tech-row {
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(245, 239, 230, 0.18);
+      font-size: 0.86rem;
+      color: var(--bg-paper);
+    }
+
+    .tech-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .tech-row span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      color: #DFC8AC;
+      margin-bottom: 2px;
+    }
+
+    /* Indicadores / Achados em números */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 36px;
+      align-items: stretch;
+    }
+
+    .kpi-card {
+      background: rgba(245, 239, 230, 0.08);
+      border: 1px solid rgba(245, 239, 230, 0.22);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;
+      height: 100%;
+    }
+
+    .kpi-num {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #F5EFE6;
+      display: block;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: #DFC8AC;
+      line-height: 1.45;
+      display: block;
+    }
+
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--bg-brown);
+      margin-bottom: 26px;
+    }
+
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 34px;
+      margin-bottom: 24px;
+    }
+
+    .article-card:last-child { margin-bottom: 0; }
+
+    .article-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      line-height: 1.25;
+      color: var(--bg-brown);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-card p {
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+
+    .article-card p:last-child { margin-bottom: 0; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .two-col .article-card {
+      margin-bottom: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .two-col .article-card h3 {
+      min-height: 2.6em;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .quote-box {
+      background: var(--bg-paper);
+      border-left: 3px solid var(--bg-brown);
+      padding: 16px 20px;
+      margin: 18px 0;
+      font-size: 0.93rem;
+      color: var(--ink);
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+
+    .two-col .quote-box {
+      margin-top: auto;
+      margin-bottom: 0;
+    }
+
+    .quote-box cite {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-style: normal;
+      color: var(--accent);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .bullet-list { list-style: none; margin: 12px 0 0; }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 8px;
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+
+    .bullet-list li:last-child { margin-bottom: 0; }
+
+    .bullet-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+
+    .leaders-box {
+      background: var(--bg-brown);
+      color: var(--bg-paper);
+      padding: 26px 28px;
+      margin-top: 20px;
+    }
+
+    .leaders-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #DFC8AC;
+      margin-bottom: 10px;
+    }
+
+    .leaders-box p {
+      color: var(--bg-paper);
+      font-size: 0.94rem;
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      margin-bottom: 0;
+    }
+
+    .ref-list { list-style: none; }
+
+    .ref-list li {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+
+    .ref-list li:last-child { border-bottom: none; }
+
+    footer {
+      background: var(--bg-brown);
+      color: var(--bg-paper);
+      padding: 32px 0;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    footer a { color: #DFC8AC; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .paper-hero-grid,
+      .kpi-strip,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .two-col .article-card h3 {
+        min-height: auto;
+      }
+      .article-card { padding: 24px; }
+    }
+
+    @media print {
+      body::before, header, .btn-print { display: none !important; }
+      body { background: #fff; }
+      .paper-hero { background: #F5EFE6; color: #2A1205; border-bottom: 2px solid #2A1205; }
+      .paper-hero h1, .paper-kicker, .tech-row, .tech-row span, .tech-sheet-title, .kpi-num, .kpi-label, .kw { color: #2A1205; border-color: #2A1205; }
+      .tech-sheet, .kpi-card { background: #fff; }
+      .article-card, .leaders-box { break-inside: avoid; }
+      .leaders-box { background: #F5EFE6; color: #2A1205; border: 1px solid #2A1205; }
+      .leaders-box p, .leaders-box strong { color: #2A1205; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="back-link">← VOLTAR AO PORTFÓLIO DE ITA LUZ</a>
+      <nav>
+        <a href="#introducao">Introdução</a>
+        <a href="#metodologia">Metodologia</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#conclusoes">Conclusões</a>
+        <a href="#referencias">Referências</a>
+        <button class="btn-print" onclick="window.print()">Salvar PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="paper-hero">
+      <div class="container">
+        <span class="paper-kicker">Programa Afirmativa · PROAF/UNEB · IV ENINEPE / Encontro Afirmativa</span>
+
+        <div class="paper-hero-grid">
+          <div class="paper-title-col">
+            <h1>Mapeamento de lideranças-educadoras negras em pré-vestibulares sociais, no contexto da Pandemia da COVID-19 nos bairros populares, em Salvador, Bahia.</h1>
+            <div class="keywords">
+              <span class="kw">pré-vestibular</span>
+              <span class="kw">educadoras negras</span>
+              <span class="kw">lideranças</span>
+              <span class="kw">mapeamento</span>
+            </div>
+          </div>
+
+          <aside class="tech-sheet">
+            <span class="tech-sheet-title">Ficha Catalográfica da Pesquisa</span>
+            <div class="tech-row">
+              <span>Autora / Bolsista</span>
+              Itaquaraci da Luz Santos (Ita Luz) · Discente de Ciências Sociais, UNEB – Campus I
+            </div>
+            <div class="tech-row">
+              <span>Orientação &amp; Coordenação</span>
+              Prof.ª Dra. Ana Cláudia Lemos Pacheco (DEDC-I / UNEB – Campus I)
+            </div>
+            <div class="tech-row">
+              <span>Edital &amp; Projeto Geral</span>
+              Edital Afirmativa/PROAF 064/2020 · “Mapeamento de redes de apoio comunitárias e lideranças negras no contexto da pandemia da COVID-19, em Salvador, Bahia”
+            </div>
+            <div class="tech-row">
+              <span>Publicação</span>
+              Grupo de Pesquisa CANDACES / UNEB
+            </div>
+          </aside>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <span class="kpi-num">12</span>
+            <span class="kpi-label">Pré-vestibulares sociais mapeados (7 em bairros populares, 3 no centro e 2 em EAD)</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-num">9 / 3</span>
+            <span class="kpi-label">09 cursos ativos e 03 inativos durante o contexto pandêmico</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-num">18</span>
+            <span class="kpi-label">Mulheres negras liderando/coordenando as instituições (contra 9 homens negros)</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-num">100%</span>
+            <span class="kpi-label">Das líderes negras identificadas cursaram ou cursam o ensino superior</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="introducao">
+      <div class="container">
+        <span class="section-index">01 // Contextualização e Problema</span>
+        <h2>Introdução &amp; Objetivos</h2>
+
+        <article class="article-card">
+          <p>
+            Este subprojeto teve como proposta mapear lideranças-educadoras negras em pré-vestibulares sociais no contexto da pandemia da COVID-19 em Salvador, Bahia, vinculando-se ao projeto geral <em>“Mapeamento de redes de apoio comunitárias e lideranças negras no contexto da pandemia da COVID-19, em Salvador, Bahia”</em> (Edital Afirmativa/PROAF 064/2020), coordenado pela Prof.ª Dra. Ana Cláudia Lemos Pacheco (DEDC-I/UNEB).
+          </p>
+          <p>
+            A opção por um mapeamento bibliográfico e de fontes documentais na internet, na perspectiva metodológica de Maria da Glória Gohn (2013), decorreu das regras de distanciamento social decretadas pela OMS (2020) entre 2020 e 2021, que impossibilitaram a pesquisa direta <em>in loco</em>. Os impactos da pandemia — que somavam mais de 678.069 óbitos no Brasil e 30.349 na Bahia (SESAB, jul. 2022) — incidiram de forma mais severa sobre populações negras, indígenas, periféricas, pobres e femininas.
+          </p>
+
+          <div class="quote-box">
+            “São as mulheres da periferia aquelas que nas comunidades e periferias desse país imenso [...] estão nas lideranças das ações de mitigação e de enfrentamento ao avanço da COVID-19 [...].”
+            <cite>— MATOS (2020)</cite>
+          </div>
+
+          <p>
+            Partindo da hipótese — apoiada nas dissertações de Janice Sena Nicolin (2007) e Ana Rita Santiago da Silva (2005) e na própria trajetória como ex-estudante de pré-vestibular social em Salvador — de que a maioria desses cursos comunitários é liderada por mulheres negras, definiram-se dois objetivos: <strong>(a)</strong> mapear lideranças-educadoras negras em pré-vestibulares sociais nos bairros populares de Salvador; e <strong>(b)</strong> identificar as ações promovidas por essas lideranças durante a pandemia (2021–2022). Em diálogo com Antônia Garcia (2006), embora as mulheres representem 53% da população de Salvador (IBGE, 2020) e 51% do eleitorado (TSE), sua atuação urbana segue frequentemente invisibilizada.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="metodologia">
+      <div class="container">
+        <span class="section-index">02 // Desenho Investigativo</span>
+        <h2>Metodologia &amp; Fontes</h2>
+
+        <div class="two-col">
+          <article class="article-card">
+            <h3>Mapeamento e Classificação de Redes</h3>
+            <p>
+              Seguindo Maria da Glória Gohn (2011; 2013), os movimentos sociais pela educação constituem fontes e agências de produção de saber. O levantamento mapeou e classificou as iniciativas por tipo institucional (ONGs da sociedade civil organizada e instituições públicas), formatos organizativos (Associações, Coletivos e Fóruns, como o FOQUIBA) e eixos temáticos.
+            </p>
+            <p>
+              Na primeira etapa, adotou-se o critério analítico interseccional <strong>gênero–raça–mulher negra–liderança</strong>, priorizando a identificação das educadoras negras que coordenavam instituições e ações coletivas durante a pandemia.
+            </p>
+          </article>
+
+          <article class="article-card">
+            <h3>Pesquisa Bibliográfica e Documental Virtual</h3>
+            <p>
+              De natureza bibliográfica (Boccato, 2006) e documental, o mapeamento foi conduzido em ambientes virtuais — Instagram, Facebook, grupos de WhatsApp, sites, blogs e revistas digitais — compreendidos, com Manuel Castells (1999), como ferramentas de articulação política e mobilização dos grupos subalternizados.
+            </p>
+            <p>
+              Entre os 12 pré-vestibulares mapeados, apenas quatro (Steve Biko, UPT, GBESA e Quilombo Amigos do Bem) possuíam estrutura formal de apresentação pública na internet; para os demais, recorreu-se a jornais locais, blogs e redes comunitárias.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultados">
+      <div class="container">
+        <span class="section-index">03 // Achados da Investigação</span>
+        <h2>Resultados &amp; Discussões</h2>
+
+        <article class="article-card">
+          <h3>Protagonismo das Mulheres Negras e Formação Acadêmica</h3>
+          <p>
+            Em diálogo com Matilde Ribeiro (1995), Kimberlé Crenshaw (2002), Sueli Carneiro (2003) e Antônia Garcia (2006), constatou-se que os pré-vestibulares sociais e suas redes de apoio durante a pandemia foram liderados majoritariamente por mulheres negras: nas 12 instituições identificadas, atuavam <strong>18 mulheres negras</strong> e <strong>9 homens negros</strong> na coordenação.
+          </p>
+          <p>
+            Um achado expressivo revelou que <strong>todas as líderes negras mapeadas cursaram ou cursam o ensino superior</strong>, tendo a maioria concluído a graduação e avançado para especializações e mestrados. Também se resgatou o legado do <strong>Pré-Vestibular Quilombo Asantewaa</strong> (1999–2015), criado e liderado exclusivamente por mulheres negras sob coordenação de Ana Rita Santiago (PPGEDUC/UNEB, 2005), bem como o surgimento durante a pandemia de novas iniciativas em EAD voltadas à juventude negra periférica: o <strong>Quilombo Educacional GBESA</strong> (2020) e o <strong>Quilombo Educacional Ana Santos</strong> (2021).
+          </p>
+
+          <div class="leaders-box">
+            <strong>Lideranças e Educadoras Negras Mapeadas</strong>
+            <p>
+              Janice Sena, Andrea Sena, Juliana Monique, Janice Vieira, Nadjane Purificação, Jucy Silva, Tarry Cristina, Cristiane Paula, Simone Wanderley, Luzinete Gama, Jaqueline Santana, Maria Ionáia, Fernanda Onofre, Tatiane Fonseca, Vitória Camargo, Kananda Eller, Rebeca Fraga, Daniele Souza, Carla Nogueira, Maria Lívia e Marcia Ministra — além das lideranças atuantes no <strong>FOQUIBA</strong> (Fórum dos Quilombos Educacionais da Bahia, criado em 2001): Vanda Cruz, Jucy Silva, Luis Henrique, Fernanda, Adailton Ramos, Haroldo e Sales.
+            </p>
+          </div>
+        </article>
+
+        <article class="article-card">
+          <h3>Ações Coletivas Promovidas na Pandemia (2020–2022)</h3>
+          <p>
+            Além do ensino preparatório, os pré-vestibulares articularam ações emergenciais e formativas estruturadas em torno dos temas de saúde, educação, meio ambiente e segurança:
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Ação econômica e solidariedade comunitária:</strong> distribuição de materiais de higiene, álcool em gel, máscaras e cestas básicas pela Rede Cabula e pelo Instituto Cultural Steve Biko (com apoio da Coalizão Negra por Direitos).</li>
+            <li><strong>Formação política e antirracista (Instituto Cultural Steve Biko):</strong> realização de <em>lives</em> formativas sobre Sociedade, Economia e Racismo no Brasil; Ancestralidade; Saúde Mental da População Negra; 30 Anos do ECA; Intolerância Religiosa; Meio Ambiente; As Africanias e a Superação do Eurocentrismo; Política Nacional de Resíduos Sólidos nas Periferias de Salvador; e Movimento Negro Educador.</li>
+            <li><strong>Formação técnica comunitária:</strong> parceria do Pré-Vestibular Quilombo OROBU com a UNINASSAU (Lauro de Freitas) na <em>Formação Técnica Para Lideranças Comunitárias</em>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="conclusoes">
+      <div class="container">
+        <span class="section-index">04 // Síntese Final e Memória</span>
+        <h2>Conclusões &amp; Agradecimentos</h2>
+
+        <div class="two-col">
+          <article class="article-card">
+            <h3>Conclusões</h3>
+            <p>
+              Dos 12 pré-vestibulares mapeados, 9 mantiveram-se ativos na pandemia (16 mulheres líderes-educadoras negras e 9 homens negros) e 3 estavam inativos (2 liderados por educadoras negras e 1 sem informação). Os achados confirmam a predominância das mulheres negras na sustentação das redes de mobilização civil e dos movimentos educacionais populares em Salvador.
+            </p>
+            <div class="quote-box">
+              “A relação movimento social e educação existe a partir das ações práticas de movimentos e grupos sociais. Ocorre de duas formas: na interação dos movimentos em contato com instituições educacionais, e no interior do próprio movimento social, dado o caráter educativo de suas ações.”
+              <cite>— GOHN (2011, p. 01)</cite>
+            </div>
+          </article>
+
+          <article class="article-card">
+            <h3>Agradecimentos</h3>
+            <p>
+              Agradeço aos meus ancestrais em primeiro lugar, pois vivenciar uma pandemia e sobreviver minimamente sã é a prova de que eu não caminho sozinha. Aos meus pais, que apesar de terem tido pouco acesso à educação sempre me incentivaram a estudar e persistir, e aos meus irmãos, Icaro e Cauan, por quem eu persisto.
+            </p>
+            <p>
+              Ao Instituto Cultural Steve Biko, divisor de águas na minha trajetória acadêmica, que me ensinou que quando passo a me enxergar gigante no espelho enxergo também o potencial dos meus iguais. À Professora Ana Cláudia Lemos Pacheco, pela escolha como bolsista, paciência e cadência nas correções, e a toda a equipe da PROAF pelo incentivo aos estudantes cotistas na pesquisa e extensão.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="referencias">
+      <div class="container">
+        <span class="section-index">05 // Fontes Teóricas</span>
+        <h2>Referências Bibliográficas</h2>
+
+        <article class="article-card">
+          <ul class="ref-list">
+            <li>BAIRROS, Luiza. Nossos feminismos revisitados. <em>Estudos Feministas</em>, v. 95, n. 2, p. 458-463, 1995.</li>
+            <li>BOCCATO, V. R. C. Metodologia da pesquisa bibliográfica na área odontológica e o artigo científico como forma de comunicação. <em>Rev. Odontol. Univ. Cidade São Paulo</em>, v. 18, n. 3, p. 265-274, 2006.</li>
+            <li>CARNEIRO, Sueli. Enegrecer o feminismo: a situação da mulher negra na América Latina a partir de uma perspectiva de gênero. In: ASHOKA; TAKANO Cidadania (Org.). <em>Racismos contemporâneos</em>. Rio de Janeiro: Takano Editora, 2003.</li>
+            <li>CASTELLS, Manuel. <em>A sociedade em rede</em>. São Paulo: Paz e Terra, 1999. v. 1.</li>
+            <li>CRENSHAW, Kimberlé. Documento para o encontro de especialistas em aspectos da discriminação racial relativos ao gênero. <em>Estudos Feministas</em>, ano 10, p. 171-188, 2002.</li>
+            <li>GARCIA, Antônia dos Santos. <em>Mulheres da cidade d’Oxum: relações de gênero, raça e classe e organização espacial do movimento de bairro em Salvador</em>. Salvador: EDUFBA, 2006.</li>
+            <li>GOHN, Maria da Glória. <em>Movimentos Sociais e Redes de Mobilizações Civis no Brasil Contemporâneo</em>. 6. ed. Rio de Janeiro: Vozes, 2013. cap. 3, p. 89-119.</li>
+            <li>MATOS, Marlise. Opinião pública e representação política das mulheres: novos horizontes para 2010? <em>Em Debate</em>, v. 2, p. 31-37, 2010.</li>
+            <li>MUNANGA, Kabengele (Org.). <em>Superando o racismo na escola</em>. 2. ed. rev. Brasília: MEC/SECAD, 2005. p. 21-37.</li>
+            <li>NICOLIN, Janice de Sena. <em>Artebagaço Odeart: ecos que entoam a mata africano-brasileira do Cabula</em>. Salvador, 2007. 403 f. Dissertação (Mestrado).</li>
+            <li>RIBEIRO, Matilde. Mulheres negras brasileiras, de Bertioga a Beijing. <em>Revista Estudos Feministas</em>, Rio de Janeiro, v. 3, n. 2, p. 446-457, 1995.</li>
+            <li>SILVA, Ana Célia da. A desconstrução da discriminação no livro didático. In: MUNANGA, Kabengele (Org.). <em>Superando o racismo na escola</em>. Brasília: MEC, 2005.</li>
+            <li>SILVA, Ana Rita Santiago da. <em>Projeto Educacional do Quilombo Asantewaa: Uma Alternativa Possível?</em> Salvador: UNEB, 2005. 223 f. Dissertação (Mestrado em Educação) – PPGEDUC/UNEB.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Pesquisa PROAF/UNEB (Edital 064/2020) · Autoria: <a href="index.html">Ita Luz (Itaquaraci da Luz Santos)</a> · Orientação: Prof.ª Dra. Ana Cláudia Lemos Pacheco
+    </div>
+  </footer>
+</body>
+</html>
