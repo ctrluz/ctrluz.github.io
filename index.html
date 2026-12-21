@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Paleta Marrom & Creme absorvida da apresentação "Mulheres que Sustentam a Rede" */
       --bg-paper: #F5EFE6;
       --bg-card: #FBF8F3;
       --bg-brown: #421602;
@@ -24,15 +23,8 @@
       --font-mono: 'IBM Plex Mono', monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg-paper);
@@ -42,7 +34,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Textura sutil de papel */
     body::before {
       content: "";
       position: fixed;
@@ -54,13 +45,8 @@
       z-index: 999;
     }
 
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-    /* Navegação Superior */
     header {
       border-bottom: 1px solid var(--border);
       background: rgba(245, 239, 230, 0.94);
@@ -88,16 +74,8 @@
       font-weight: 500;
     }
 
-    .brand span {
-      color: var(--accent);
-    }
-
-    nav {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
 
     nav a {
       text-decoration: none;
@@ -107,9 +85,7 @@
       transition: color 0.2s;
     }
 
-    nav a:hover {
-      color: var(--bg-brown);
-    }
+    nav a:hover { color: var(--bg-brown); }
 
     .btn-print {
       font-family: var(--font-mono);
@@ -122,16 +98,9 @@
       transition: all 0.2s;
     }
 
-    .btn-print:hover {
-      background: var(--bg-brown);
-      color: var(--bg-paper);
-    }
+    .btn-print:hover { background: var(--bg-brown); color: var(--bg-paper); }
 
-    /* Hero Editorial */
-    .hero {
-      padding: 72px 0 56px;
-      border-bottom: 1px solid var(--border);
-    }
+    .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--border); }
 
     .hero-meta {
       font-family: var(--font-mono);
@@ -189,7 +158,6 @@
       -webkit-hyphens: auto;
     }
 
-    /* Ficha Lateral do Hero */
     .catalog-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -216,10 +184,7 @@
       font-size: 0.88rem;
     }
 
-    .catalog-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    .catalog-row:last-child { border-bottom: none; padding-bottom: 0; }
 
     .catalog-label {
       font-family: var(--font-mono);
@@ -230,11 +195,7 @@
       margin-bottom: 2px;
     }
 
-    /* Seções Gerais */
-    section {
-      padding: 64px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
 
     .section-header {
       display: flex;
@@ -263,10 +224,9 @@
       color: var(--bg-brown);
     }
 
-    /* Pilares / Formação */
     .edu-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
 
@@ -291,14 +251,14 @@
 
     .edu-box h3 {
       font-family: var(--font-serif);
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       margin-bottom: 8px;
       line-height: 1.25;
       color: var(--bg-brown);
     }
 
     .edu-box p {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--ink-muted);
       margin-bottom: 10px;
       text-align: justify;
@@ -306,9 +266,7 @@
       -webkit-hyphens: auto;
     }
 
-    .edu-box p:last-child {
-      margin-bottom: 0;
-    }
+    .edu-box p:last-child { margin-bottom: 0; }
 
     .cert-meta {
       margin-top: auto;
@@ -320,12 +278,7 @@
       word-break: break-word;
     }
 
-    /* Filtros dos Dossiês */
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .filter-btn {
       font-family: var(--font-mono);
@@ -345,12 +298,7 @@
       border-color: var(--bg-brown);
     }
 
-    /* Dossiês / Estudos de Caso */
-    .dossier-list {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
+    .dossier-list { display: flex; flex-direction: column; gap: 32px; }
 
     .dossier-card {
       background: var(--bg-card);
@@ -358,9 +306,7 @@
       padding: 36px;
     }
 
-    .dossier-card.hidden {
-      display: none;
-    }
+    .dossier-card.hidden { display: none; }
 
     .dossier-top {
       display: flex;
@@ -447,10 +393,7 @@
       margin-bottom: 12px;
     }
 
-    .dossier-details ul {
-      list-style: none;
-      margin-bottom: 20px;
-    }
+    .dossier-details ul { list-style: none; margin-bottom: 20px; }
 
     .dossier-details li {
       position: relative;
@@ -471,11 +414,7 @@
       font-family: var(--font-mono);
     }
 
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .pill {
       font-family: var(--font-mono);
@@ -486,7 +425,6 @@
       color: var(--ink);
     }
 
-    /* Bloco Curatorial "Mulheres que Sustentam a Rede" */
     .acervo-slides {
       margin-top: 28px;
       padding-top: 24px;
@@ -540,7 +478,17 @@
       display: block;
     }
 
-    /* Galeria / Registros de Campo */
+    /* Painel alinhado na largura do container com o fundo (fundo.jpg) recortado nas laterais */
+    .registros-panel {
+      background-color: var(--bg-brown-deep);
+      background-image: url('fundo.jpg');
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--border);
+      padding: 32px;
+      overflow: hidden;
+    }
+
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -552,10 +500,11 @@
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
+      box-shadow: 0 18px 38px rgba(20, 8, 2, 0.30);
     }
 
     .photo-frame {
-      height: 320px;
+      height: 310px;
       background: var(--bg-paper);
       border-bottom: 1px solid var(--border);
       padding: 12px;
@@ -602,7 +551,6 @@
       margin-top: 4px;
     }
 
-    /* Eixos e Competências */
     .matrix-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -624,11 +572,7 @@
       color: var(--bg-brown);
     }
 
-    .tag-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .tag-item {
       font-size: 0.88rem;
@@ -638,9 +582,7 @@
       color: var(--ink);
     }
 
-    .axis-list {
-      list-style: none;
-    }
+    .axis-list { list-style: none; }
 
     .axis-list li {
       padding: 11px 0;
@@ -651,30 +593,17 @@
       gap: 12px;
     }
 
-    .axis-list li:last-child {
-      border-bottom: none;
-    }
+    .axis-list li:last-child { border-bottom: none; }
+    .axis-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
 
-    .axis-num {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-    }
-
-    /* Contato / Rodapé */
     .contact-section {
       background: var(--bg-brown);
       color: var(--bg-paper);
       border-bottom: none;
     }
 
-    .contact-section .section-index {
-      color: #DFC8AC;
-    }
-
-    .contact-section h2 {
-      color: var(--bg-paper);
-    }
+    .contact-section .section-index { color: #DFC8AC; }
+    .contact-section h2 { color: var(--bg-paper); }
 
     .contact-grid {
       display: grid;
@@ -692,11 +621,7 @@
       -webkit-hyphens: auto;
     }
 
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .contact-links { display: flex; flex-direction: column; gap: 12px; }
 
     .contact-link {
       display: flex;
@@ -713,10 +638,7 @@
       word-break: break-word;
     }
 
-    .contact-link:hover {
-      background: var(--bg-brown-deep);
-      border-color: var(--bg-paper);
-    }
+    .contact-link:hover { background: var(--bg-brown-deep); border-color: var(--bg-paper); }
 
     footer {
       background: var(--bg-brown-deep);
@@ -727,7 +649,6 @@
       text-align: center;
     }
 
-    /* Responsivo */
     @media (max-width: 860px) {
       .hero-grid,
       .edu-grid,
@@ -738,50 +659,23 @@
       .contact-grid {
         grid-template-columns: 1fr;
       }
-
-      .dossier-card {
-        padding: 24px;
-      }
-
-      nav {
-        gap: 14px;
-      }
+      .dossier-card { padding: 24px; }
+      .registros-panel { padding: 20px; }
+      nav { gap: 14px; }
     }
 
-    /* Otimização para Impressão / PDF */
     @media print {
-      body::before, header, .filters, .btn-print {
-        display: none !important;
-      }
-      body {
-        background: #fff;
-      }
-      section {
-        padding: 28px 0;
-        break-inside: avoid;
-      }
-      .dossier-card, .photo-card, .slide-quote, .edu-box {
-        break-inside: avoid;
-      }
-      .dossier-card {
-        display: block !important;
-      }
-      .slide-quote {
-        background: #F5EFE6;
-        color: #2A1205;
-        border: 1px solid #2A1205;
-      }
-      .slide-quote blockquote, .slide-quote cite {
-        color: #2A1205;
-      }
-      .contact-section {
-        background: #fff;
-        color: #000;
-        border-top: 1px solid #ccc;
-      }
-      .contact-section h2, .contact-text, .contact-link {
-        color: #000;
-      }
+      body::before, header, .filters, .btn-print { display: none !important; }
+      body { background: #fff; }
+      .registros-panel { background-image: none !important; background-color: #fff; border: none; padding: 0; }
+      section { padding: 28px 0; break-inside: avoid; }
+      .dossier-card, .photo-card, .slide-quote, .edu-box { break-inside: avoid; }
+      .dossier-card { display: block !important; }
+      .photo-card { box-shadow: none; }
+      .slide-quote { background: #F5EFE6; color: #2A1205; border: 1px solid #2A1205; }
+      .slide-quote blockquote, .slide-quote cite { color: #2A1205; }
+      .contact-section { background: #fff; color: #000; border-top: 1px solid #ccc; }
+      .contact-section h2, .contact-text, .contact-link { color: #000; }
     }
   </style>
 </head>
@@ -802,7 +696,6 @@
   </header>
 
   <main>
-    <!-- HERO / APRESENTAÇÃO -->
     <section class="hero">
       <div class="container">
         <div class="hero-meta">
@@ -833,14 +726,15 @@
               Último semestre — em andamento
             </div>
             <div class="catalog-row">
-              <span class="catalog-label">Vínculos &amp; Coletivos</span>
+              <span class="catalog-label">Vínculos &amp; Formação Complementar</span>
+              Universidade Autônoma de Barcelona (UAB) — Em andamento<br>
               Grupo de Pesquisa CANDACES / UNEB<br>
               Liga Acadêmica @LAADCS (2022–2023)<br>
               Turma Tereza de Benguela — Instituto Cultural Steve Biko (2018)
             </div>
             <div class="catalog-row">
               <span class="catalog-label">Frentes Principais</span>
-              Pesquisa Qualitativa · Análise de Dados · História Oral · Comunicação Comunitária · Produção Editorial &amp; Cultural
+              Pesquisa Qualitativa · Análise de Dados · História Oral · Comunicação Comunitária · Produção Editorial &amp; Cultural · Revisão e Língua Espanhola
             </div>
             <div class="catalog-row">
               <span class="catalog-label">Contato Direto</span>
@@ -851,7 +745,6 @@
       </div>
     </section>
 
-    <!-- FORMAÇÃO, LIGAS & CERTIFICAÇÕES -->
     <section id="formacao">
       <div class="container">
         <div class="section-header">
@@ -867,6 +760,14 @@
             <h3>Ciências Sociais — UNEB</h3>
             <p>
               Bacharelado pela Universidade do Estado da Bahia (último semestre), com ênfase em relações étnico-raciais, desigualdades sociais, territorialidade, movimentos sociais, memória social e questões socioambientais.
+            </p>
+          </article>
+
+          <article class="edu-box">
+            <span class="tag">FORMAÇÃO INTERNACIONAL · EM ANDAMENTO</span>
+            <h3>Corrección, estilo y variaciones de la lengua española — UAB</h3>
+            <p>
+              Formação em <strong>Línguas, Literaturas e Linguística Hispânica e Latino-Americana</strong> pela Universidade Autônoma de Barcelona (UAB), aprofundando estudos sobre correção gramatical, estilo e variação linguística do espanhol.
             </p>
           </article>
 
@@ -915,11 +816,18 @@
               Integrante da <strong>Turma Tereza de Benguela</strong> (2018), fortalecendo o percurso formativo voltado à consciência negra, cidadania, pensamento crítico e acesso da juventude negra ao ensino superior.
             </p>
           </article>
+
+          <article class="edu-box">
+            <span class="tag">FORMAÇÃO TÉCNICO-ARTÍSTICA · 2018</span>
+            <h3>Iluminação Cênica — Teatro Escola Jorge Amado</h3>
+            <p>
+              Formação em iluminação cênica pelo Teatro Escola Jorge Amado (Salvador/BA), desenvolvendo repertório técnico e sensibilidade estética voltados às artes cênicas, produção cultural e concepção visual de espetáculos.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- DOSSIÊS DE CAMPO / EXPERIÊNCIAS -->
     <section id="atuacao">
       <div class="container">
         <div class="section-header">
@@ -939,7 +847,6 @@
 
         <div class="dossier-list">
 
-          <!-- PROJETO 1: MOVIMENTO VAT -->
           <article class="dossier-card" data-category="movimento">
             <div class="dossier-top">
               <div>
@@ -984,7 +891,6 @@
             </div>
           </article>
 
-          <!-- PROJETO 2: MEMÓRIA ORAL -->
           <article class="dossier-card" data-category="memoria">
             <div class="dossier-top">
               <div>
@@ -1027,7 +933,6 @@
               </div>
             </div>
 
-            <!-- FRAGMENTOS CURATORIAIS DO ACERVO -->
             <div class="acervo-slides">
               <span class="acervo-slides-label">Fragmentos Curatoriais do Acervo · Escuta, Formação Política &amp; Cuidado</span>
               <div class="slides-grid">
@@ -1047,7 +952,6 @@
             </div>
           </article>
 
-          <!-- PROJETO 3: EDUNEB -->
           <article class="dossier-card" data-category="editorial">
             <div class="dossier-top">
               <div>
@@ -1091,7 +995,6 @@
             </div>
           </article>
 
-          <!-- PROJETO 4: PESQUISA UNEB -->
           <article class="dossier-card" data-category="pesquisa">
             <div class="dossier-top">
               <div>
@@ -1138,7 +1041,6 @@
       </div>
     </section>
 
-    <!-- REGISTROS VISUAIS / ACERVO DE CAMPO -->
     <section id="registros">
       <div class="container">
         <div class="section-header">
@@ -1148,44 +1050,45 @@
           </div>
         </div>
 
-        <div class="gallery-grid">
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <img src="fim3.jpeg" alt="Formação Política e Acadêmica e as Políticas de Cotas Raciais na UNEB" />
-            </div>
-            <figcaption class="photo-caption">
-              <span class="photo-tag">RELAÇÕES ÉTNICO-RACIAIS · UNEB</span>
-              <h3>Formação Política e Acadêmica e as Políticas de Cotas Raciais</h3>
-              <span class="photo-meta">UNEB · 24 de novembro de 2026</span>
-            </figcaption>
-          </figure>
+        <div class="registros-panel">
+          <div class="gallery-grid">
+            <figure class="photo-card">
+              <div class="photo-frame">
+                <img src="fim3.jpeg" alt="Formação Política e Acadêmica e as Políticas de Cotas Raciais na UNEB" />
+              </div>
+              <figcaption class="photo-caption">
+                <span class="photo-tag">RELAÇÕES ÉTNICO-RACIAIS · UNEB</span>
+                <h3>Formação Política e Acadêmica e as Políticas de Cotas Raciais</h3>
+                <span class="photo-meta">UNEB · 24 de novembro de 2026</span>
+              </figcaption>
+            </figure>
 
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <img src="fim2.jpeg" alt="Lançamento da Frente Parlamentar em Defesa da Serra da Chapadinha na ALBA" />
-            </div>
-            <figcaption class="photo-caption">
-              <span class="photo-tag">JUSTIÇA SOCIOAMBIENTAL · ALBA</span>
-              <h3>Lançamento da Frente Parlamentar em Defesa da Serra da Chapadinha</h3>
-              <span class="photo-meta">Assembleia Legislativa da Bahia (ALBA) · 9 de junho de 2026</span>
-            </figcaption>
-          </figure>
+            <figure class="photo-card">
+              <div class="photo-frame">
+                <img src="fim2.jpeg" alt="Lançamento da Frente Parlamentar em Defesa da Serra da Chapadinha na ALBA" />
+              </div>
+              <figcaption class="photo-caption">
+                <span class="photo-tag">JUSTIÇA SOCIOAMBIENTAL · ALBA</span>
+                <h3>Lançamento da Frente Parlamentar em Defesa da Serra da Chapadinha</h3>
+                <span class="photo-meta">Assembleia Legislativa da Bahia (ALBA) · 9 de junho de 2026</span>
+              </figcaption>
+            </figure>
 
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <img src="fim1.jpeg" alt="Mesa Pelo fim da escala 6x1: o marxismo contra a superexploração do trabalhador brasileiro na FDUFBA" />
-            </div>
-            <figcaption class="photo-caption">
-              <span class="photo-tag">MOVIMENTO VAT · DEBATE PÚBLICO</span>
-              <h3>Mesa "Pelo fim da escala 6x1: o marxismo contra a superexploração do trabalhador brasileiro"</h3>
-              <span class="photo-meta">Sala da Congregação, FDUFBA · 27 de maio de 2026</span>
-            </figcaption>
-          </figure>
+            <figure class="photo-card">
+              <div class="photo-frame">
+                <img src="fim1.jpeg" alt="Mesa Pelo fim da escala 6x1: o marxismo contra a superexploração do trabalhador brasileiro na FDUFBA" />
+              </div>
+              <figcaption class="photo-caption">
+                <span class="photo-tag">MOVIMENTO VAT · DEBATE PÚBLICO</span>
+                <h3>Mesa "Pelo fim da escala 6x1: o marxismo contra a superexploração do trabalhador brasileiro"</h3>
+                <span class="photo-meta">Sala da Congregação, FDUFBA · 27 de maio de 2026</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- COMPETÊNCIAS E EIXOS -->
     <section id="eixos">
       <div class="container">
         <div class="section-header">
@@ -1207,6 +1110,8 @@
               <span class="tag-item">Comunicação comunitária e fotografia</span>
               <span class="tag-item">Escrita criativa e protagonismo juvenil</span>
               <span class="tag-item">Agenciamento cultural e patrimônio</span>
+              <span class="tag-item">Iluminação cênica e artes da cena</span>
+              <span class="tag-item">Língua espanhola: correção, estilo e variações</span>
               <span class="tag-item">Produção e revisão textual</span>
               <span class="tag-item">Processos de edição e divulgação científica</span>
               <span class="tag-item">Organização e produção de eventos culturais</span>
@@ -1238,7 +1143,6 @@
       </div>
     </section>
 
-    <!-- CONTATO -->
     <section id="contato" class="contact-section">
       <div class="container">
         <div class="contact-grid">
@@ -1265,7 +1169,7 @@
             </a>
             <a href="https://www.linkedin.com/in/ctrluz" target="_blank" rel="noopener" class="contact-link">
               <span>LinkedIn</span>
-              <span>@ctrluz ↗</span>
+              <span>www.linkedin.com/in/ctrluz ↗</span>
             </a>
           </div>
         </div>
@@ -1280,7 +1184,6 @@
   </footer>
 
   <script>
-    // Filtro interativo dos dossiês
     const filterButtons = document.querySelectorAll('.filter-btn');
     const dossiers = document.querySelectorAll('.dossier-card');
 
@@ -1288,9 +1191,7 @@
       btn.addEventListener('click', () => {
         filterButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-
         const filter = btn.getAttribute('data-filter');
-
         dossiers.forEach(card => {
           if (filter === 'all' || card.getAttribute('data-category') === filter) {
             card.classList.remove('hidden');
