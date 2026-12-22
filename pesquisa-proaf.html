@@ -190,7 +190,6 @@
       margin-bottom: 2px;
     }
 
-    /* Indicadores / Achados em números */
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -277,6 +276,86 @@
     }
 
     .article-card p:last-child { margin-bottom: 0; }
+
+    /* Grid 3 colunas de Intelectuais de Referência */
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .author-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .author-photo {
+      height: 250px;
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .author-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .author-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .author-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .author-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1.2;
+      color: var(--bg-brown);
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      min-height: 2.8em;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .author-body p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      margin-bottom: 14px;
+    }
+
+    .author-work {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
 
     .two-col {
       display: grid;
@@ -403,10 +482,12 @@
     @media (max-width: 860px) {
       .paper-hero-grid,
       .kpi-strip,
+      .three-col,
       .two-col {
         grid-template-columns: 1fr;
       }
-      .two-col .article-card h3 {
+      .two-col .article-card h3,
+      .author-body h3 {
         min-height: auto;
       }
       .article-card { padding: 24px; }
@@ -418,7 +499,7 @@
       .paper-hero { background: #F5EFE6; color: #2A1205; border-bottom: 2px solid #2A1205; }
       .paper-hero h1, .paper-kicker, .tech-row, .tech-row span, .tech-sheet-title, .kpi-num, .kpi-label, .kw { color: #2A1205; border-color: #2A1205; }
       .tech-sheet, .kpi-card { background: #fff; }
-      .article-card, .leaders-box { break-inside: avoid; }
+      .article-card, .author-card, .leaders-box { break-inside: avoid; }
       .leaders-box { background: #F5EFE6; color: #2A1205; border: 1px solid #2A1205; }
       .leaders-box p, .leaders-box strong { color: #2A1205; }
     }
@@ -431,6 +512,7 @@
       <a href="index.html" class="back-link">← VOLTAR AO PORTFÓLIO DE ITA LUZ</a>
       <nav>
         <a href="#introducao">Introdução</a>
+        <a href="#intelectuais">Intelectuais</a>
         <a href="#metodologia">Metodologia</a>
         <a href="#resultados">Resultados</a>
         <a href="#conclusoes">Conclusões</a>
@@ -523,9 +605,66 @@
       </div>
     </section>
 
+    <section id="intelectuais">
+      <div class="container">
+        <span class="section-index">02 // Ancoragem Teórica e Memória</span>
+        <h2>Pesquisadoras e Intelectuais Negras de Referência</h2>
+
+        <div class="three-col">
+          <article class="author-card">
+            <div class="author-photo">
+              <img src="janice.webp" alt="Janice Sena Nicolin" />
+            </div>
+            <div class="author-body">
+              <span class="author-tag">EDUCAÇÃO E CULTURA · 2007</span>
+              <h3>Janice Sena Nicolin</h3>
+              <p>
+                Doutora em Educação e Contemporaneidade pela Universidade do Estado da Bahia (UNEB) e coordenadora da Associação Artístico-Cultural Odeart. Sua produção dialoga com os processos educativos e culturais negros no território do Cabula.
+              </p>
+              <div class="author-work">
+                Obra citada: <em>Artebagaço Odeart: ecos que entoam a mata africano-brasileira do Cabula</em> (2007).
+              </div>
+            </div>
+          </article>
+
+          <article class="author-card">
+            <div class="author-photo">
+              <img src="anarita.webp" alt="Ana Rita Santiago da Silva" />
+            </div>
+            <div class="author-body">
+              <span class="author-tag">EDUCAÇÃO ANTIRRACISTA · 2005</span>
+              <h3>Ana Rita Santiago da Silva</h3>
+              <p>
+                Educadora e pesquisadora; fundou em 1999 o Pré-Vestibular Quilombo Asantewaa — voltado a mulheres negras de baixa renda em Salvador —, tema de sua dissertação de mestrado defendida no PPGEDUC/UNEB.
+              </p>
+              <div class="author-work">
+                Obra citada: <em>Projeto Educacional do Quilombo Asantewaa: Uma Alternativa Possível?</em> (UNEB, 2005).
+              </div>
+            </div>
+          </article>
+
+          <article class="author-card">
+            <div class="author-photo">
+              <img src="antonia.jpg" alt="Antônia dos Santos Garcia" />
+            </div>
+            <div class="author-body">
+              <span class="author-tag">ESTUDOS URBANOS E FABS · 2006</span>
+              <h3>Antônia dos Santos Garcia</h3>
+              <p>
+                Socióloga e liderança negra da Federação de Associações de Bairros de Salvador (FABS), cujas pesquisas evidenciam a predominância das mulheres negras na organização espacial e no movimento de bairros populares em Salvador.
+              </p>
+              <div class="author-work">
+                Obra citada: <em>Mulheres da cidade d’Oxum: relações de gênero, raça e classe e organização espacial do movimento de bairro em Salvador</em> (EDUFBA, 2006).
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="metodologia">
       <div class="container">
-        <span class="section-index">02 // Desenho Investigativo</span>
+        <span class="section-index">03 // Desenho Investigativo</span>
         <h2>Metodologia &amp; Fontes</h2>
 
         <div class="two-col">
@@ -554,7 +693,7 @@
 
     <section id="resultados">
       <div class="container">
-        <span class="section-index">03 // Achados da Investigação</span>
+        <span class="section-index">04 // Achados da Investigação</span>
         <h2>Resultados &amp; Discussões</h2>
 
         <article class="article-card">
@@ -590,7 +729,7 @@
 
     <section id="conclusoes">
       <div class="container">
-        <span class="section-index">04 // Síntese Final e Memória</span>
+        <span class="section-index">05 // Síntese Final e Memória</span>
         <h2>Conclusões &amp; Agradecimentos</h2>
 
         <div class="two-col">
@@ -620,7 +759,7 @@
 
     <section id="referencias">
       <div class="container">
-        <span class="section-index">05 // Fontes Teóricas</span>
+        <span class="section-index">06 // Fontes Teóricas</span>
         <h2>Referências Bibliográficas</h2>
 
         <article class="article-card">
